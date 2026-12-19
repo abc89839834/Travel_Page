@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+html = r"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
@@ -356,3 +358,6 @@
   </script>
 </body>
 </html>
+"""
+
+Path("index.html").write_text(html, encoding="utf-8")

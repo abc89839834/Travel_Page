@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 允許手機自由雙指縮放，不鎖定 maximum-scale -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>2026/12/25 阿里山日出三方案一頁比較表（4人共編版）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'] },
+          colors: {
+            forest: { 900: '#162923', 800: '#1F3A32', 700: '#2A4E43', 100: '#E6EFEA', 50: '#F3F7F5' },
+            sunrise: { 600: '#C86D1F', 500: '#E0842A', 100: '#FDF1E4', 50: '#FFF9F2' },
+            cream: '#FAF8F5',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C2623;
+      -webkit-text-size-adjust: 100%;
+    }
+    .table-scroll-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .table-scroll-wrapper::-webkit-scrollbar {
+      height: 6px;
+    }
+    .table-scroll-wrapper::-webkit-scrollbar-track {
+      background: #EFECE6;
+      border-radius: 9999px;
+    }
+    .table-scroll-wrapper::-webkit-scrollbar-thumb {
+      background: #9FB3AA;
+      border-radius: 9999px;
+    }
+    .sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sunrise-100 selection:text-forest-900">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-8 space-y-5">
+
+    <!-- 頂部主視覺與關鍵情報橫幅 -->
+    <header class="bg-gradient-to-br from-forest-900 via-forest-800 to-forest-700 text-white rounded-2xl p-5 sm:p-7 shadow-lg relative overflow-hidden">
+      <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-sunrise-500/25 blur-2xl pointer-events-none"></div>
+      <div class="absolute right-8 bottom-0 w-32 h-32 rounded-full bg-amber-300/15 blur-xl pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs sm:text-sm font-medium text-amber-200">
+            <span>🌅 聖誕清晨衝日出企劃</span>
+            <span>•</span>
+            <span>支援雙指自由縮放</span>
+          </div>
+          <div id="syncStatus" class="inline-flex items-center gap-1.5 bg-black/25 px-3 py-1 rounded-full text-xs text-amber-200">
+            <span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
+            <span>等待 Google 登入連線…</span>
+          </div>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-snug">
+          2026/12/25 阿里山日出三方案一頁比較表
+        </h1>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-sm">
+          <div class="bg-white/10 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 border border-white/10">
+            <span class="text-lg">🚗</span>
+            <div>
+              <div class="text-xs text-forest-100/80">住宿與自駕出發地</div>
+              <div id="metaOrigin" class="font-bold text-white">竹崎中和村「知遇」</div>
+            </div>
+          </div>
+          <div class="bg-white/10 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 border border-white/10">
+            <span class="text-lg">☀️</span>
+            <div>
+              <div class="text-xs text-forest-100/80">12/25 預估日出時間</div>
+              <div id="metaSunrise" class="font-bold text-amber-300">約 06:50 ～ 07:05</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 重要施工警示橫幅 -->
+    <section class="bg-amber-50 border-l-4 border-sunrise-600 rounded-2xl p-4 shadow-sm">
+      <div class="flex items-start gap-3">
+        <span class="text-xl leading-none mt-0.5">⚠️</span>
+        <div class="space-y-1 text-sm text-amber-950">
+          <h2 class="font-bold text-base text-sunrise-600">園區重要施工管制提醒（出發必看）</h2>
+          <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm leading-relaxed">
+            <li><strong>觀日步道施工封閉</strong>（2026/11/01 ～ 2027/10/31）：若採步行上山，須改由<strong>「第二管制哨」</strong>進入並依現場指標行走，切勿跨越圍籬。</li>
+            <li><strong>日出後順遊注意</strong>：巨木群棧道(1)「香林神木至神木車站段」亦施工封閉，白天逛園區需改走替代動線。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 檢視切換、Google 登入與分享工具列 -->
+    <section class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 bg-white p-3 rounded-2xl shadow-sm border border-stone-200/80">
+      <div class="grid grid-cols-2 sm:flex gap-1.5 bg-stone-100 p-1 rounded-xl">
+        <button id="btnViewTable" onclick="switchView('table')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-forest-800 text-white shadow-sm">
+          📊 三欄並排總覽
+        </button>
+        <button id="btnViewCards" onclick="switchView('cards')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-stone-600 hover:text-forest-900">
+          📱 單方案聚焦卡片
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Google 登入 / 登出 -->
+        <button id="btnGoogleLogin" onclick="loginWithGoogle()" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          🔑 Google 登入共編
+        </button>
+        <div id="userBadge" class="hidden inline-flex items-center gap-2 bg-stone-100 border border-stone-200 px-3 py-1.5 rounded-xl text-xs text-stone-700">
+          <span id="userEmail" class="font-medium truncate max-w-[160px]"></span>
+          <button onclick="logoutGoogle()" class="text-rose-600 font-bold hover:underline">登出</button>
+        </div>
+
+        <!-- 共編操作鈕（登入後解鎖） -->
+        <button id="btnToggleEdit" onclick="toggleEditMode()" class="hidden px-3.5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-xs sm:text-sm font-bold transition">
+          ✏️ 進入共編模式
+        </button>
+        <button id="btnAddPlan" onclick="addPlan()" class="hidden px-3.5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs sm:text-sm font-bold transition">
+          ＋ 新增方案
+        </button>
+        <button id="btnSaveCloud" onclick="saveToCloud()" class="hidden px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+          ☁️ 儲存並同步
+        </button>
+        <button onclick="copySummary()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-sunrise-500 hover:bg-sunrise-600 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          <span>📋 複製 LINE 群組摘要</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 共編表單面板（僅在共編模式顯示） -->
+    <section id="editPanel" class="hidden bg-white rounded-2xl p-4 shadow-md border border-emerald-300 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-black text-forest-900 text-base">🛠️ 4 人共編編輯區（改完按「儲存並同步」，其他人會自動更新）</h2>
+        <span id="lastUpdatedText" class="text-xs text-stone-500"></span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <label class="space-y-1">
+          <span class="text-xs font-bold text-stone-600">出發地</span>
+          <input id="inputOrigin" class="w-full border rounded-xl px-3 py-2" oninput="syncMetaInputs()" />
+        </label>
+        <label class="space-y-1">
+          <span class="text-xs font-bold text-stone-600">預估日出時間</span>
+          <input id="inputSunrise" class="w-full border rounded-xl px-3 py-2" oninput="syncMetaInputs()" />
+        </label>
+      </div>
+      <div id="planEditors" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- 複製／同步提示訊息框 -->
+    <div id="toastMsg" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-forest-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2 border border-white/15">
+      ✅ 已複製最新行程摘要，可直接貼到 LINE 群組！
+    </div>
+
+    <!-- 模式 A：橫向比較表 -->
+    <section id="viewTable" class="space-y-2">
+      <div class="flex items-center justify-between px-1 text-xs text-stone-500">
+        <span>💡 手機可<strong>左右滑動</strong>表格對比，或直接<strong>雙指縮放</strong>畫面</span>
+        <span class="hidden sm:inline">已鎖定左側時間節點欄</span>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md border border-stone-200 overflow-hidden">
+        <div class="table-scroll-wrapper">
+          <table id="compareTable" class="w-full min-w-[760px] border-collapse text-left text-sm"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模式 B：單方案聚焦卡片 -->
+    <section id="viewCards" class="hidden space-y-4">
+      <div id="cardTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      <div id="cardContainer"></div>
+    </section>
+
+    <!-- 觀日點微調補充卡片區 -->
+    <section class="space-y-3 pt-2">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-lg sm:text-xl font-black text-forest-900 flex items-center gap-2">
+          <span>🏔️ 抵達祝山後的觀日點選擇建議</span>
+        </h2>
+        <span class="text-xs text-stone-500">依人潮與體力微調</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 flex flex-col justify-between space-y-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-black text-base text-forest-900">祝山觀日平臺</h3>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">經典主場</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              出站走階梯即達，周邊有洗手間與熱食熱飲攤位，低溫清晨最方便補給；但遊客最多，想卡第一排需提早到。
+            </p>
+          </div>
+          <div class="pt-2 border-t border-stone-100 text-xs font-medium text-forest-800">
+            📍 步行距離：祝山站下車約 5～10 分鐘
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 flex flex-col justify-between space-y-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-black text-base text-forest-900">小笠原山觀景台</h3>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">360° 視野最佳</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              擁有 360 度環景視野，天氣晴朗時可遠眺玉山群峰與群山晨光，視野比主平台更開闊震撼，攝影首選。
+            </p>
+          </div>
+          <div class="pt-2 border-t border-stone-100 text-xs font-medium text-sunrise-600">
+            📍 步行距離：需從祝山再往上走 10～15 分鐘上坡
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 flex flex-col justify-between space-y-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-black text-base text-forest-900">對高岳觀日坪</h3>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-900">寬敞清靜</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              腹地寬敞、氛圍相對清靜，不用太早搶位子也容易找到好角度，適合不想在主平台人擠人的旅伴。
+            </p>
+          </div>
+          <div class="pt-2 border-t border-stone-100 text-xs font-medium text-forest-800">
+            📍 適合對象：想避開人潮、輕鬆賞景者
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-stone-400 pt-2 pb-6">
+      2026/12/25 阿里山日出行程規劃參考 • 出發前請留意 12/24 16:30 林鐵官網發車公告與山區即時天氣
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, onSnapshot, setDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDVatJcPZBeEHWKCgggxRBpBYScUKkvk3k",
+      authDomain: "couple-test-82db4.firebaseapp.com",
+      projectId: "couple-test-82db4",
+      storageBucket: "couple-test-82db4.firebasestorage.app",
+      messagingSenderId: "71140942094",
+      appId: "1:71140942094:web:7e16b6616a0398d6a8775f"
+    };
+
+    const DEFAULT_STATE = {
+      origin: '竹崎中和村「知遇」',
+      sunrise: '約 06:50 ～ 07:05',
+      updatedAt: null,
+      plans: [
+        {
+          id: 'p1', badge: '最穩健・首選', title: '方案一：自駕＋祝山線小火車', effort: '🟢 低（適合多數人）',
+          depart: '04:15 ～ 04:30', parking: '05:15 ～ 05:30', moveStart: '05:45 ～ 06:00 搭火車',
+          process: '小火車約 25～30 分鐘抵祝山站，再步行 5～15 分鐘上平台。', arrive: '06:20 ～ 06:35',
+          note: '12/24 下午 16:30 公布發車時間；支線無電子票，網訂需提前領取紙本票。'
+        },
+        {
+          id: 'p2', badge: '備案・運動型', title: '方案二：自駕＋第二管制哨步行', effort: '🔴 高（凌晨摸黑上坡）',
+          depart: '03:30 ～ 03:45', parking: '04:30 ～ 04:45', moveStart: '04:50 ～ 05:05 起登',
+          process: '依施工改道指標沿林道上坡步行，全程約 60～85 分鐘。', arrive: '06:10 ～ 06:30',
+          note: '必備頭燈/手電筒與保暖衣物；切勿跨越封閉圍籬，入園先確認第二管制哨動線。'
+        },
+        {
+          id: 'p3', badge: '雨霧・輕鬆備案', title: '方案三：山腰看雲海／天亮再遊園', effort: '🔵 極低（最輕鬆安全）',
+          depart: '05:30 ～ 06:00（或 07:30 後）', parking: '不凌晨衝園區', moveStart: '免搭晨間火車／免摸黑',
+          process: '沿台 18 線山腰茶園高點賞景，或天亮後進園區走開放森林步道。', arrive: '06:15 ～ 06:40（山腰）',
+          note: '若 12/24 晚間或 12/25 凌晨山區起濃霧、降雨，或駕駛睡眠不足，直接啟動此備案。'
+        }
+      ]
+    };
+
+    let state = structuredClone(DEFAULT_STATE);
+    let activePlanIdx = 0;
+    let isEditing = false;
+    let isSaving = false;
+    let unsubscribeDoc = null;
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    const db = getFirestore(app);
+    const docRef = doc(db, "tripPlans", "alishan-2026-12-25");
+
+    function setSyncBadge(text, colorClass = 'text-emerald-200') {
+      const el = document.getElementById('syncStatus');
+      el.className = `inline-flex items-center gap-1.5 bg-black/25 px-3 py-1 rounded-full text-xs ${colorClass}`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-current"></span><span>${text}</span>`;
+    }
+
+    function startRealtimeSync() {
+      if (unsubscribeDoc) unsubscribeDoc();
+      unsubscribeDoc = onSnapshot(docRef, (snap) => {
+        if (isSaving) return;
+        if (snap.exists()) {
+          const data = snap.data();
+          if (Array.isArray(data.plans) && data.plans.length > 0) {
+            state = { ...structuredClone(DEFAULT_STATE), ...data };
+          }
+        }
+        renderAll();
+        if (isEditing) renderEditors();
+        setSyncBadge('雲端即時同步中');
+      }, (err) => {
+        console.error(err);
+        renderAll();
+        if (err.code === 'permission-denied') {
+          setSyncBadge('此帳號無權限（未在白名單）', 'text-rose-200');
+        } else {
+          setSyncBadge('離線／連線異常', 'text-amber-200');
+        }
+      });
+    }
+
+    window.loginWithGoogle = async function () {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.error(err);
+        alert('Google 登入失敗：請確認 Firebase Authentication 已啟用 Google 登入，並將本網站網域加入 Authorized domains。');
+      }
+    };
+
+    window.logoutGoogle = async function () {
+      if (unsubscribeDoc) {
+        unsubscribeDoc();
+        unsubscribeDoc = null;
+      }
+      await signOut(auth);
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      const btnLogin = document.getElementById('btnGoogleLogin');
+      const userBadge = document.getElementById('userBadge');
+      const userEmail = document.getElementById('userEmail');
+      const btnToggleEdit = document.getElementById('btnToggleEdit');
+
+      if (user) {
+        btnLogin.classList.add('hidden');
+        userBadge.classList.remove('hidden');
+        userEmail.textContent = user.email || user.displayName || '已登入';
+        btnToggleEdit.classList.remove('hidden');
+        startRealtimeSync();
+      } else {
+        btnLogin.classList.remove('hidden');
+        userBadge.classList.add('hidden');
+        btnToggleEdit.classList.add('hidden');
+        document.getElementById('editPanel').classList.add('hidden');
+        document.getElementById('btnAddPlan').classList.add('hidden');
+        document.getElementById('btnSaveCloud').classList.add('hidden');
+        isEditing = false;
+        setSyncBadge('未登入（顯示預設行程）', 'text-amber-200');
+        renderAll();
+      }
+    });
+
+    window.saveToCloud = async function () {
+      isSaving = true;
+      setSyncBadge('同步中…', 'text-amber-200');
+      try {
+        state.updatedAt = new Date().toISOString();
+        await setDoc(docRef, state);
+        showToast('✅ 已同步至雲端，同行者畫面將自動更新！');
+        setSyncBadge('雲端即時同步中');
+      } catch (e) {
+        console.error(e);
+        alert('同步失敗：請確認您的 Google 帳號在 Firestore 規則白名單內。');
+        setSyncBadge('同步失敗', 'text-rose-200');
+      } finally {
+        setTimeout(() => { isSaving = false; }, 500);
+      }
+    };
+
+    window.switchView = function (mode) {
+      const isTable = mode === 'table';
+      document.getElementById('viewTable').classList.toggle('hidden', !isTable);
+      document.getElementById('viewCards').classList.toggle('hidden', isTable);
+      document.getElementById('btnViewTable').className = isTable
+        ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-forest-800 text-white shadow-sm'
+        : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-stone-600 hover:text-forest-900';
+      document.getElementById('btnViewCards').className = !isTable
+        ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-forest-800 text-white shadow-sm'
+        : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-stone-600 hover:text-forest-900';
+    };
+
+    window.toggleEditMode = function () {
+      isEditing = !isEditing;
+      document.getElementById('editPanel').classList.toggle('hidden', !isEditing);
+      document.getElementById('btnAddPlan').classList.toggle('hidden', !isEditing);
+      document.getElementById('btnSaveCloud').classList.toggle('hidden', !isEditing);
+      document.getElementById('btnToggleEdit').textContent = isEditing ? '✅ 結束編輯面板' : '✏️ 進入共編模式';
+      if (isEditing) renderEditors();
+    };
+
+    window.syncMetaInputs = function () {
+      state.origin = document.getElementById('inputOrigin').value;
+      state.sunrise = document.getElementById('inputSunrise').value;
+      renderMeta();
+    };
+
+    window.addPlan = function () {
+      const n = state.plans.length + 1;
+      state.plans.push({
+        id: 'p_' + Date.now(), badge: '新增備案', title: `方案 ${n}：自訂行程`, effort: '🟡 中',
+        depart: '05:00', parking: '06:00', moveStart: '待確認', process: '請填入移動方式與耗時',
+        arrive: '06:30', note: '請填入提醒事項'
+      });
+      activePlanIdx = state.plans.length - 1;
+      renderAll();
+      renderEditors();
+    };
+
+    window.removePlan = function (idx) {
+      if (state.plans.length <= 1) return alert('至少需保留 1 個方案');
+      state.plans.splice(idx, 1);
+      activePlanIdx = Math.min(activePlanIdx, state.plans.length - 1);
+      renderAll();
+      renderEditors();
+    };
+
+    window.selectPlanCard = function (idx) {
+      activePlanIdx = idx;
+      renderCards();
+    };
+
+    window.updatePlanField = function (idx, field, val) {
+      state.plans[idx][field] = val;
+      renderAll();
+    };
+
+    function renderMeta() {
+      document.getElementById('metaOrigin').textContent = state.origin || '';
+      document.getElementById('metaSunrise').textContent = state.sunrise || '';
+      document.getElementById('lastUpdatedText').textContent = state.updatedAt
+        ? `最後同步：${new Date(state.updatedAt).toLocaleString('zh-TW')}` : '尚未同步至雲端';
+    }
+
+    function renderTable() {
+      const rows = [
+        ['🚗 出發時間', 'depart'],
+        ['🅿️ 停車／入園', 'parking'],
+        ['🚂 移動／起登', 'moveStart'],
+        ['⏱️ 移動過程', 'process'],
+        ['📸 抵達觀景點', 'arrive'],
+        ['💪 體力消耗', 'effort'],
+        ['📌 關鍵提醒', 'note']
+      ];
+      const thead = `<thead><tr class="border-b border-stone-200">
+        <th class="sticky-col bg-stone-100 text-stone-700 font-bold p-3.5 w-[130px] border-r border-stone-200">比較項目</th>
+        ${state.plans.map(p => `<th class="bg-forest-50 p-3.5 min-w-[220px] border-r border-stone-200 align-top">
+          <div class="inline-block px-2 py-0.5 rounded-md bg-forest-800 text-white text-xs font-bold mb-1">${esc(p.badge)}</div>
+          <div class="text-base font-black text-forest-900 leading-snug">${esc(p.title)}</div>
+        </th>`).join('')}
+      </tr></thead>`;
+      const tbody = `<tbody class="divide-y divide-stone-200 leading-relaxed">${rows.map(([label, key]) => `<tr>
+        <th class="sticky-col bg-stone-50 font-bold text-stone-700 p-3.5 border-r border-stone-200">${label}</th>
+        ${state.plans.map(p => `<td class="p-3.5 border-r border-stone-200 bg-white">${esc(p[key])}</td>`).join('')}
+      </tr>`).join('')}</tbody>`;
+      document.getElementById('compareTable').innerHTML = thead + tbody;
+    }
+
+    function renderCards() {
+      const tabs = document.getElementById('cardTabs');
+      tabs.innerHTML = state.plans.map((p, idx) => `
+        <button onclick="selectPlanCard(${idx})" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${
+          idx === activePlanIdx ? 'border-forest-800 bg-forest-800 text-white' : 'border-stone-200 bg-white text-stone-700'
+        }">${esc(p.title.split('：')[0] || `方案 ${idx + 1}`)}</button>
+      `).join('');
+
+      const p = state.plans[activePlanIdx] || state.plans[0];
+      document.getElementById('cardContainer').innerHTML = `
+        <div class="bg-white rounded-2xl p-5 shadow-md border-t-4 border-forest-800 space-y-3 text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-forest-100 text-forest-900 text-xs font-bold mb-1">${esc(p.badge)}</span>
+              <h3 class="text-xl font-black text-forest-900">${esc(p.title)}</h3>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">${esc(p.effort)}</span>
+          </div>
+          <div class="space-y-2 border-l-2 border-forest-700/30 pl-4 ml-1">
+            <div><div class="text-xs text-stone-500">🚗 出發時間</div><div class="font-black text-base text-forest-900">${esc(p.depart)}</div></div>
+            <div><div class="text-xs text-stone-500">🅿️ 停車／入園</div><div class="font-bold">${esc(p.parking)}</div></div>
+            <div><div class="text-xs text-stone-500">🚂 移動／起登</div><div class="font-bold">${esc(p.moveStart)}</div></div>
+            <div><div class="text-xs text-stone-500">⏱️ 移動過程</div><div>${esc(p.process)}</div></div>
+            <div><div class="text-xs text-stone-500">📸 抵達觀景點</div><div class="font-black text-base text-forest-800">${esc(p.arrive)}</div></div>
+          </div>
+          <div class="bg-forest-50 rounded-xl p-3.5 text-forest-900 leading-relaxed"><strong>📌 關鍵提醒：</strong>${esc(p.note)}</div>
+        </div>`;
+    }
+
+    function renderEditors() {
+      document.getElementById('inputOrigin').value = state.origin || '';
+      document.getElementById('inputSunrise').value = state.sunrise || '';
+      const container = document.getElementById('planEditors');
+      container.innerHTML = state.plans.map((p, idx) => `
+        <div class="border rounded-xl p-3 space-y-2 bg-stone-50 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-forest-900">方案 ${idx + 1}</span>
+            <button onclick="removePlan(${idx})" class="text-rose-600 font-bold">刪除</button>
+          </div>
+          <input class="w-full border rounded-lg px-2.5 py-1.5 bg-white" value="${attr(p.badge)}" placeholder="標籤" oninput="updatePlanField(${idx}, 'badge', this.value)" />
+          <input class="w-full border rounded-lg px-2.5 py-1.5 bg-white" value="${attr(p.title)}" placeholder="標題" oninput="updatePlanField(${idx}, 'title', this.value)" />
+          <input class="w-full border rounded-lg px-2.5 py-1.5 bg-white" value="${attr(p.effort)}" placeholder="體力消耗" oninput="updatePlanField(${idx}, 'effort', this.value)" />
+          <input class="w-full border rounded-lg px-2.5 py-1.5 bg-white" value="${attr(p.depart)}" placeholder="出發時間" oninput="updatePlanField(${idx}, 'depart', this.value)" />
+          <input class="w-full border rounded-lg px-2.5 py-1.5 bg-white" value="${attr(p.parking)}" placeholder="停車／入園" oninput="updatePlanField(${idx}, 'parking', this.value)" />
+          <input class="w-full border rounded-lg px-2.5 py-1.5 bg-white" value="${attr(p.moveStart)}" placeholder="移動／起登" oninput="updatePlanField(${idx}, 'moveStart', this.value)" />
+          <input class="w-full border rounded-lg px-2.5 py-1.5 bg-white" value="${attr(p.process)}" placeholder="移動過程" oninput="updatePlanField(${idx}, 'process', this.value)" />
+          <input class="w-full border rounded-lg px-2.5 py-1.5 bg-white" value="${attr(p.arrive)}" placeholder="抵達時間" oninput="updatePlanField(${idx}, 'arrive', this.value)" />
+          <textarea class="w-full border rounded-lg px-2.5 py-1.5 bg-white" rows="2" placeholder="關鍵提醒" oninput="updatePlanField(${idx}, 'note', this.value)">${esc(p.note)}</textarea>
+        </div>`).join('');
+    }
+
+    function renderAll() {
+      renderMeta();
+      renderTable();
+      renderCards();
+    }
+
+    window.copySummary = function () {
+      const lines = [
+        `🌅【2026/12/25 阿里山日出方案比較】`,
+        `📍出發地：${state.origin}`,
+        `☀️預估日出：${state.sunrise}`,
+        `⚠️觀日步道施工封閉（2026/11/01～2027/10/31），步行改由第二管制哨。`,
+        ...state.plans.flatMap(p => [
+          `━━━━━━━━━━━━━━`,
+          `${p.title}（${p.effort}）`,
+          `• 出發：${p.depart}｜抵達：${p.arrive}`,
+          `• 提醒：${p.note}`
+        ])
+      ];
+      navigator.clipboard?.writeText(lines.join('
+')).then(() => showToast()).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = lines.join('
+');
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast();
+      });
+    };
+
+    function showToast(msg = '✅ 已複製最新行程摘要，可直接貼到 LINE 群組！') {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+    function attr(s) { return esc(s).replace(/`/g, '&#96;'); }
+
+    renderAll();
+  </script>
+</body>
+</html>

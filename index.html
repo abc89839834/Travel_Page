@@ -125,16 +125,22 @@
           <span id="userEmail" class="font-medium truncate max-w-[180px]"></span>
           <button type="button" onclick="logoutGoogle()" class="text-rose-600 font-bold hover:underline">登出</button>
         </div>
-        <button id="btnToggleEdit" type="button" onclick="toggleEditMode()" class="hidden px-3.5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-xs sm:text-sm font-bold transition">
+        <button id="btnToggleEdit" type="button" onclick="enterEditMode()" class="hidden px-3.5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-xs sm:text-sm font-bold transition">
           ✏️ 進入共編模式
         </button>
-        <button id="btnAddPlan" type="button" onclick="addPlan()" class="hidden px-3.5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs sm:text-sm font-bold transition">
-          ＋ 新增方案
+
+        <!-- 共編模式按鈕（由左而右：同步並結束 → 取消並結束 → 新增方案） -->
+        <button id="btnSaveCloud" type="button" onclick="saveAndExitEdit()" class="hidden px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ☁️ 同步雲端並結束編輯
         </button>
-        <button id="btnSaveCloud" type="button" onclick="saveToCloud()" class="hidden px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
-          ☁️ 儲存並同步
+        <button id="btnCancelEdit" type="button" onclick="cancelEditMode()" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ❌ 取消變更並結束編輯
         </button>
-        <button type="button" onclick="copySummary()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-sunrise-500 hover:bg-sunrise-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        <button id="btnAddPlan" type="button" onclick="addPlan()" class="hidden px-3.5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ➕ 新增方案
+        </button>
+
+        <button id="btnCopySummary" type="button" onclick="copySummary()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-sunrise-500 hover:bg-sunrise-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
           <span>📋 複製 LINE 群組摘要</span>
         </button>
       </div>
@@ -143,7 +149,7 @@
     <!-- 共編編輯區 -->
     <section id="editPanel" class="hidden bg-white rounded-2xl p-4 shadow-md border border-emerald-300 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-black text-forest-900 text-base">🛠️ 4 人共編編輯區（改完按「儲存並同步」，其他人會自動更新）</h2>
+        <h2 class="font-black text-forest-900 text-base">🛠️ 4 人共編編輯區（改完按「同步雲端並結束編輯」，其他人會自動更新）</h2>
         <span id="lastUpdatedText" class="text-xs text-stone-500"></span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
@@ -243,6 +249,7 @@
     };
 
     window.tripState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    window.editBackupState = null;
     window.activePlanIdx = 0;
     window.isEditing = false;
 
@@ -283,13 +290,31 @@
       window.renderCards();
     };
 
-    window.toggleEditMode = function () {
-      window.isEditing = !window.isEditing;
-      document.getElementById('editPanel').classList.toggle('hidden', !window.isEditing);
-      document.getElementById('btnAddPlan').classList.toggle('hidden', !window.isEditing);
-      document.getElementById('btnSaveCloud').classList.toggle('hidden', !window.isEditing);
-      document.getElementById('btnToggleEdit').textContent = window.isEditing ? '✅ 結束編輯面板' : '✏️ 進入共編模式';
-      if (window.isEditing) window.renderEditors();
+    window.setEditUI = function (editing) {
+      window.isEditing = editing;
+      document.getElementById('editPanel').classList.toggle('hidden', !editing);
+      document.getElementById('btnSaveCloud').classList.toggle('hidden', !editing);
+      document.getElementById('btnCancelEdit').classList.toggle('hidden', !editing);
+      document.getElementById('btnAddPlan').classList.toggle('hidden', !editing);
+      document.getElementById('btnCopySummary').classList.toggle('hidden', editing);
+      document.getElementById('btnToggleEdit').classList.toggle('hidden', editing || !window.currentUser);
+    };
+
+    window.enterEditMode = function () {
+      window.editBackupState = JSON.parse(JSON.stringify(window.tripState));
+      window.setEditUI(true);
+      window.renderEditors();
+    };
+
+    window.cancelEditMode = function () {
+      if (window.editBackupState) {
+        window.tripState = JSON.parse(JSON.stringify(window.editBackupState));
+        window.activePlanIdx = Math.min(window.activePlanIdx, window.tripState.plans.length - 1);
+        window.editBackupState = null;
+      }
+      window.setEditUI(false);
+      window.renderAll();
+      window.showToast('↩️ 已取消變更並恢復編輯前內容');
     };
 
     window.syncMetaInputs = function () {
@@ -421,11 +446,12 @@
       window.showToast();
     }
 
+    window.currentUser = null;
     window.loginWithGoogle = function () {
       alert('Firebase 模組尚未完成初始化，請確認 Console 錯誤訊息。');
     };
     window.logoutGoogle = function () {};
-    window.saveToCloud = function () { alert('尚未連線至 Firestore。'); };
+    window.saveAndExitEdit = function () { alert('尚未連線至 Firestore。'); };
 
     window.renderAll();
   </script>
@@ -464,13 +490,16 @@
         signOut(auth);
       };
 
-      window.saveToCloud = async () => {
+      window.saveAndExitEdit = async () => {
         saving = true;
         window.setSyncBadge('同步中…', 'text-amber-200');
         try {
           window.tripState.updatedAt = new Date().toISOString();
           await setDoc(docRef, window.tripState);
-          window.showToast('✅ 已同步至雲端，同行者畫面將自動更新！');
+          window.editBackupState = null;
+          window.setEditUI(false);
+          window.renderAll();
+          window.showToast('✅ 已同步至雲端並結束編輯！');
           window.setSyncBadge('雲端即時同步中', 'text-emerald-200');
         } catch (e) {
           console.error(e);
@@ -482,16 +511,16 @@
       };
 
       onAuthStateChanged(auth, (user) => {
+        window.currentUser = user;
         const btnLogin = document.getElementById('btnGoogleLogin');
         const userBadge = document.getElementById('userBadge');
-        const btnEdit = document.getElementById('btnToggleEdit');
 
         if (user) {
           btnLogin.classList.add('hidden');
           userBadge.classList.remove('hidden');
           userBadge.classList.add('inline-flex');
           document.getElementById('userEmail').textContent = user.email || user.displayName || '已登入';
-          btnEdit.classList.remove('hidden');
+          window.setEditUI(false);
           window.setSyncBadge('連線中…', 'text-amber-200');
 
           if (unsub) unsub();
@@ -515,11 +544,9 @@
           btnLogin.classList.remove('hidden');
           userBadge.classList.add('hidden');
           userBadge.classList.remove('inline-flex');
-          btnEdit.classList.add('hidden');
-          document.getElementById('editPanel').classList.add('hidden');
-          document.getElementById('btnAddPlan').classList.add('hidden');
-          document.getElementById('btnSaveCloud').classList.add('hidden');
-          window.isEditing = false;
+          window.editBackupState = null;
+          window.setEditUI(false);
+          document.getElementById('btnToggleEdit').classList.add('hidden');
           window.setSyncBadge('未登入（顯示預設行程）', 'text-amber-200');
         }
       });

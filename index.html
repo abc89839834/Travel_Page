@@ -1,10 +1,10 @@
-<!-- Ver5.0 -->
+<!-- Ver5.1 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>2026/12/25 阿里山日出三方案一頁比較表（4人共編版）</title>
+  <title>2026/12/25 阿里山日出三方案比較表（4人共編版）</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,6 +54,12 @@
       height: 1rem;
       flex-shrink: 0;
     }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-sunrise-100 selection:text-forest-900">
@@ -76,7 +82,7 @@
         </div>
 
         <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-snug">
-          2026/12/25 阿里山日出三方案一頁比較表
+          2026/12/25 阿里山日出三方案比較表
         </h1>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-sm">
@@ -110,6 +116,162 @@
           </ul>
         </div>
       </div>
+    </section>
+
+    <!-- 可收合：祝山觀日平台日出時間概況表（轉置版，利於手機觀看） -->
+    <section class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+      <details class="group">
+        <summary class="flex items-center justify-between gap-3 px-4 py-3.5 cursor-pointer select-none hover:bg-stone-50 transition">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-lg leading-none">🌅</span>
+            <h2 class="font-bold text-sm sm:text-base text-forest-900">祝山觀日平台日出時間概況表（點擊展開／收合）</h2>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sunrise-100 text-sunrise-600 border border-sunrise-500/30">
+              12/21~25 參考：07:03
+            </span>
+          </div>
+          <svg class="chevron-icon w-5 h-5 text-stone-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </summary>
+        <div class="border-t border-stone-200 p-3 sm:p-4 space-y-2.5 bg-cream/40">
+          <div class="flex items-center justify-between text-xs text-stone-500 px-0.5">
+            <span>手機可左右滑動對照日期區間</span>
+            <span class="hidden sm:inline">已高亮 12 月 21~25 日</span>
+          </div>
+          <div class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-xs">
+            <div class="table-scroll-wrapper">
+              <table class="w-full min-w-[540px] border-collapse text-center text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-stone-100 border-b border-stone-200 text-amber-800 font-bold">
+                    <th class="sticky-col bg-stone-100 px-3 py-2.5 text-left border-r border-stone-200 w-[96px]">
+                      月份<br><span class="text-[10px] font-medium text-stone-500">Month</span>
+                    </th>
+                    <th class="px-2.5 py-2.5 border-r border-stone-200">1~5日</th>
+                    <th class="px-2.5 py-2.5 border-r border-stone-200">6~10日</th>
+                    <th class="px-2.5 py-2.5 border-r border-stone-200">11~15日</th>
+                    <th class="px-2.5 py-2.5 border-r border-stone-200">16~20日</th>
+                    <th class="px-2.5 py-2.5 border-r border-stone-200 bg-amber-50/70">21~25日</th>
+                    <th class="px-2.5 py-2.5">26~31日</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200 font-medium text-stone-800">
+                  <tr>
+                    <th class="sticky-col bg-stone-50 px-3 py-2 text-left font-bold text-amber-800 border-r border-stone-200">一月 <span class="text-[10px] font-normal text-stone-500">Jan.</span></th>
+                    <td class="px-2.5 py-2 border-r border-stone-200">07:05</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">07:08</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">07:06</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">07:05</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200 bg-amber-50/30">07:05</td>
+                    <td class="px-2.5 py-2">07:03</td>
+                  </tr>
+                  <tr>
+                    <th class="sticky-col bg-stone-50 px-3 py-2 text-left font-bold text-amber-800 border-r border-stone-200">二月 <span class="text-[10px] font-normal text-stone-500">Feb.</span></th>
+                    <td class="px-2.5 py-2 border-r border-stone-200">07:02</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">07:01</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:54</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:52</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200 bg-amber-50/30">06:47</td>
+                    <td class="px-2.5 py-2">06:45</td>
+                  </tr>
+                  <tr>
+                    <th class="sticky-col bg-stone-50 px-3 py-2 text-left font-bold text-amber-800 border-r border-stone-200">三月 <span class="text-[10px] font-normal text-stone-500">Mar.</span></th>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:40</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:33</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:28</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:18</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200 bg-amber-50/30">06:13</td>
+                    <td class="px-2.5 py-2">06:06</td>
+                  </tr>
+                  <tr>
+                    <th class="sticky-col bg-stone-50 px-3 py-2 text-left font-bold text-amber-800 border-r border-stone-200">四月 <span class="text-[10px] font-normal text-stone-500">Apr.</span></th>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:00</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:50</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:42</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:39</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200 bg-amber-50/30">05:35</td>
+                    <td class="px-2.5 py-2">05:30</td>
+                  </tr>
+                  <tr>
+                    <th class="sticky-col bg-stone-50 px-3 py-2 text-left font-bold text-amber-800 border-r border-stone-200">五月 <span class="text-[10px] font-normal text-stone-500">May.</span></th>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:29</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:28</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:25</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:23</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200 bg-amber-50/30">05:21</td>
+                    <td class="px-2.5 py-2">05:20</td>
+                  </tr>
+                  <tr>
+                    <th class="sticky-col bg-stone-50 px-3 py-2 text-left font-bold text-amber-800 border-r border-stone-200">六月 <span class="text-[10px] font-normal text-stone-500">Jun.</span></th>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:19</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:21</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:19</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:20</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200 bg-amber-50/30">05:24</td>
+                    <td class="px-2.5 py-2">05:25</td>
+                  </tr>
+                  <tr>
+                    <th class="sticky-col bg-stone-50 px-3 py-2 text-left font-bold text-amber-800 border-r border-stone-200">七月 <span class="text-[10px] font-normal text-stone-500">Jul.</span></th>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:25</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:27</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:30</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:32</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200 bg-amber-50/30">05:33</td>
+                    <td class="px-2.5 py-2">05:34</td>
+                  </tr>
+                  <tr>
+                    <th class="sticky-col bg-stone-50 px-3 py-2 text-left font-bold text-amber-800 border-r border-stone-200">八月 <span class="text-[10px] font-normal text-stone-500">Aug.</span></th>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:36</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:40</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:41</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:45</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200 bg-amber-50/30">05:46</td>
+                    <td class="px-2.5 py-2">05:47</td>
+                  </tr>
+                  <tr>
+                    <th class="sticky-col bg-stone-50 px-3 py-2 text-left font-bold text-amber-800 border-r border-stone-200">九月 <span class="text-[10px] font-normal text-stone-500">Sep.</span></th>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:48</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:50</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:56</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">05:58</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200 bg-amber-50/30">06:01</td>
+                    <td class="px-2.5 py-2">06:09</td>
+                  </tr>
+                  <tr>
+                    <th class="sticky-col bg-stone-50 px-3 py-2 text-left font-bold text-amber-800 border-r border-stone-200">十月 <span class="text-[10px] font-normal text-stone-500">Oct.</span></th>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:13</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:18</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:20</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:21</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200 bg-amber-50/30">06:23</td>
+                    <td class="px-2.5 py-2">06:30</td>
+                  </tr>
+                  <tr>
+                    <th class="sticky-col bg-stone-50 px-3 py-2 text-left font-bold text-amber-800 border-r border-stone-200">十一月 <span class="text-[10px] font-normal text-stone-500">Nov.</span></th>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:32</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:35</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:37</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:40</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200 bg-amber-50/30">06:43</td>
+                    <td class="px-2.5 py-2">06:48</td>
+                  </tr>
+                  <tr class="bg-amber-50/60">
+                    <th class="sticky-col bg-amber-100 px-3 py-2 text-left font-black text-sunrise-600 border-r border-amber-200">十二月 <span class="text-[10px] font-semibold text-amber-800">Dec.</span></th>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:50</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:54</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:57</td>
+                    <td class="px-2.5 py-2 border-r border-stone-200">06:59</td>
+                    <td class="px-2.5 py-2 border-r border-amber-400 bg-sunrise-600 text-white font-black ring-2 ring-inset ring-amber-300">07:03</td>
+                    <td class="px-2.5 py-2">07:04</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="text-xs text-stone-600 pt-0.5 px-0.5">
+            來源連結：<a href="https://afrts.forest.gov.tw/TI01_2.aspx" target="_blank" rel="noopener noreferrer" class="text-forest-800 font-semibold underline hover:text-sunrise-600 break-all">阿里山林業鐵路網路訂票系統[列車時刻表查詢]</a>
+          </p>
+        </div>
+      </details>
     </section>
 
     <!-- 工具列 -->
@@ -240,7 +402,7 @@
     </section>
 
     <footer class="text-center text-xs text-stone-400 pt-2 pb-6">
-      2026/12/25 阿里山日出行程規劃參考 • 出發前請留意 12/24 16:30 林鐵官網發車公告與山區即時天氣
+      2026/12/25 阿里山日出行程規劃參考 • 出發前請留意 12/24 16:30 林鐵官網發車公告與山區即時天氣 • Ver5.1
     </footer>
   </div>
 
